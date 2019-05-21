@@ -17,10 +17,10 @@ using "Code" functions, to get code as different languages.
 ### Export/Import
 path: File -> Import
 all your Collections can be exported as file. So it can run in other's env.
-
+[[src/pictures/postman/postman-exports.png]]
 # [key function]-Tests
-## 2 Tests Language
-- js 
+## 2 Tests 
+### Test support JS language
 [[src/pictures/postman/postman-tests-1.png]]
 
 ```
@@ -39,31 +39,41 @@ pm.test("Successfully POST get lwssoToeken",function (){
 })
 ```
 ### pm 解析
-[[src/pictures/postman/postman-test2.png]]
- ```
-    https://unpkg.com/mermaid@7.1.0/dist/
-```
-attached: picture using Mermaid Live Editor
-```mermaid
-graph TD
-    pm-->pm.response;
-    pm-->pm.environment;
-    pm-->pm.globals;
-    pm-->pm.cookies;
-    pm-->pm.test;
-```
 pm作为数据处理的存储即获取入口，对其深入了解，有助于postman中的Tests操作
 
+[[src/pictures/postman/postman-test2.png]]
+usage reference:
+https://learning.getpostman.com/docs/postman/scripts/test_examples
+#### pm.response
 ```
-pm.test("Content-Type is present", function () {
-    pm.response.to.have.header("Content-Type");
+ pm.response.to.have.status(200);// equal 200
+ var res=pm.response.json();//json format
+pm.response.responseTime
+#### pm.test
+pm.test("Response time is less than 200ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(200);
 });
 ```
-pm.environment
-pm.globals
-pm.cookies
+### pm.expect
+```
+    pm.expect(pm.response.text()).to.include("itom-idm");
+    pm.expect(pm.response.status).to.eql("OK");
+    pm.expect(res.phase.name).to.eql("UPDATING");
+```
+#### pm.environment
+```
+var jsonData = pm.response.json();
+pm.environment.set("lwssoToken",jsonData.token);
 
+use directly as parameters in hearder/body ...
+[{"key":"X-AUTH-TOKEN","value":"{{lwssoToken}}","description":"","type":"text","enabled":true}]
 
+```
+#### pm.globals
+#### pm.cookies
+```
+   var cookieData= pm.cookies.get("JSESSIONID");
+   console.log("this is cookieData: "+ cookieData);
+```
 ## reference link
-https://learning.getpostman.com/docs/postman/scripts/test_examples
-
+[Code path - Exported Collection](https://github.com/Lixue0523/IT-library/blob/master/src/postman/deployer-APIs.postman_collection.json)
