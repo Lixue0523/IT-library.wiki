@@ -21,7 +21,8 @@ all your Collections can be exported as file. So it can run in other's env.
 # [key function]-Tests
 ## 2 Tests Language
 - js 
-[[src/pictures/postman/postman-test2.png]]
+[[src/pictures/postman/postman-tests-1.png]]
+
 ```
 //pm.environment.set("lwssoToken",pm.response.to.have.body("token"))
 var jsonData = pm.response.json();
@@ -38,7 +39,7 @@ pm.test("Successfully POST get lwssoToeken",function (){
 })
 ```
 ### pm 解析
-[[src/pictures/postman/postman-tests-1.png]]
+[[src/pictures/postman/postman-test2.png]]
  ```
     https://unpkg.com/mermaid@7.1.0/dist/
 ```
