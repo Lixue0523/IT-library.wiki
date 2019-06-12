@@ -13,3 +13,21 @@ tar -cvf log.tar log2012.log    仅打包，不压缩！
 tar -zcvf log.tar.gz log2012.log   打包后，以 gzip 压缩 
 tar -jcvf log.tar.bz2 log2012.log  打包后，以 bzip2 压缩 
 ```
+## sed /awk/
+### awk 
+-- trim the workspace <br />
+
+`kubectl get configmap xxx  -o custom-columns=:.data.key_name  -n {{ namespace_output.stdout }} | awk '{if(!="") print}'`
+
+-- get the last part by the delimiter <br />
+` kubectl get deployment  xxx -n {{ namespace_output.stdout }} -o yaml  | grep  "kubernetes-vault-init" | awk -F ":" '{print $NF}'`
+### grep 
+-- get the next line of the location.
+
+ grep -A 1
+
+` kubectl get deployment  xxx -n {{ namespace_output.stdout }} -o yaml  | grep -A 1 "VAULT_ROLE_ID" | grep "value" | awk -F ":" '{print }'`
+
+
+
+
