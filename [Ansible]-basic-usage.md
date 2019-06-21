@@ -12,8 +12,7 @@ ansible是自动化运维工具，基于python开发，实现批量系统配置�
     (5)、playbook：剧本执行多个任务时，非必需可以让节点一次性运行多个任务。
 ```
 ## Ansible 框架
-[[]]
-[框架图]
+[[src/pictures/ansible/ansible-structure.png ]]
 ### ansible
 核心程序
 ### Host Inventory
@@ -44,6 +43,7 @@ using ansible in jenkins file
   ansiblePlaybook  extras: "-e ansible_ssh_user=root -e ansible_ssh_pass=iso*help  -e profile=${profile} -e automation_ui_image_tag=${automation_UI_tag} -e lookup_tag=${itsmax_lookup_tag}", colorized: true,inventory: 'devops-ansible/inventory/temp_inventory.yaml', playbook: 'devops-ansible/run_auto_profile.yaml' , sudoUser: null, tags: 'customize_auto'
 ```
 ## playbook yaml 
+[[src/pictures/ansible/playhook-yaml.png ]]
 指定，在哪个机器上执行了，哪些 role的task
 ```
 ---
@@ -56,7 +56,7 @@ using ansible in jenkins file
 ```
 
 ### ansible role 讲解
-[[src/pictures/ansible/ansible-structure.png ]]
+[[src/pictures/ansible/ansible-role.png ]]
 功能： 定制化automation yaml，并在环境中创建资源，以实现跑指定的automation suite.
 templatest/xx-automation.yaml
 定义了模板文件，其中有变量等待被替换
