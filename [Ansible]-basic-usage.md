@@ -34,6 +34,21 @@ yaml: not code,使用yaml语言定制剧本playbook
 ssh by default: 基于SSH工作
 Strong multi-tier solution: 实现多级指挥
 ```
+## 重要概念
+### role
+在各个角色内定义具体的小任务，方便管理，另一方面，类似于php的类的自动加载，roles基于一个已知的文件结构，可以自动去加载某些vars_files、tasks、handlers等。
+roles内各目录含义解释
+```
+files：用来存放由copy模块或script模块调用的文件。
+templates：用来存放jinjia2模板，template模块会自动在此目录中寻找jinjia2模板文件。
+tasks：此目录应当包含一个main.yml文件，用于定义此角色的任务列表，此文件可以使用include包含其它的位于此目录的task文件。
+handlers：此目录应当包含一个main.yml文件，用于定义此角色中触发条件时执行的动作。
+vars：此目录应当包含一个main.yml文件，用于定义此角色用到的变量。
+defaults：此目录应当包含一个main.yml文件，用于为当前角色设定默认变量。
+meta：此目录应当包含一个main.yml文件，用于定义此角色的特殊设定及其依赖关系。
+
+```
+
 # ansible实战
 ## ansible 运行命令
 using ansible in jenkins file
@@ -55,7 +70,7 @@ using ansible in jenkins file
   - role: run_auto
 ```
 
-### ansible role 讲解
+### ansible role 的使用
 [[src/pictures/ansible/ansible-role.png ]]
 功能： 定制化automation yaml，并在环境中创建资源，以实现跑指定的automation suite.
 templatest/xx-automation.yaml
