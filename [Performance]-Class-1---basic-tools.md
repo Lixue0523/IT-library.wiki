@@ -1,4 +1,4 @@
-# top 
+# top 使用
 ```
 top - 10:47:27 up  5:07,  2 users,  load average: 2.84, 3.33, 2.82
 Tasks: 1306 total,   1 running, 1305 sleeping,   0 stopped,   0 zombie
@@ -96,7 +96,7 @@ click F, then select according the hint info.看到每一列的含义，及选�
  top -b -n 1 查看所有的进程，之后可以根据需要分析处理了。
  top -n 1 | head -9 显示前9行
 ```
-# sysstat
+# sysstat 使用
 统计系统的各种资源占用情况。
 查看是否已经安装： yum list sysstat
 
@@ -185,7 +185,7 @@ avgrq-sz: 平均每次设备I/O 操作的数据大小
 avgqu-sz： 磁盘请求队列的平均长度
 %util： I/O 请求占CPU的百分比，比例越大，说明越饱和。大部分CPU用于处理I/O 了。
 
-sysstat网络监控
+## sysstat网络监控
 
  sar -n DEV -f   sa24
 07:20:01 AM     IFACE   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s
