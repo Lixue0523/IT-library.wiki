@@ -138,3 +138,26 @@ postgres=# \password
 Enter new password:
 Enter it again:
 ```
+# Enable SSL at PG side
+生成证书
+server.key – 私钥。
+server.crt – 服务器证书。
+root.crt – 受信任的根证书。
+配置PG
+- 配置postgres.conf
+修改ssl mode 为on，设置ssl_ca_file为root.crt 
+- 配置 pg_hba.conf文件
+新增ssl 认证连接规则
+`host all all 0.0.0.0/0  md5
+
+```
+ 1015  openssl genrsa -des3 -out server.key 1024
+ 1016  openssl rsa -in server.key -out server.key
+ 1017  chmod 400 server.key
+ 1018  chown postgres:postgres server.key
+ 1019  openssl req -new -key server.key -days 3650 -out server.crt -x509
+ 1020  cp server.crt root.crt
+
+```
+
+[reference link](https://blog.csdn.net/zhu4674548/article/details/71248365)
