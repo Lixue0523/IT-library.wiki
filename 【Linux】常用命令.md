@@ -35,6 +35,21 @@ tar -jcvf log.tar.bz2 log2012.log  打包后，以 bzip2 压缩
 
 ` kubectl get deployment  xxx -n {{ namespace_output.stdout }} -o yaml  | grep -A 1 "VAULT_ROLE_ID" | grep "value" | awk -F ":" '{print }'`
 
+```
+
+--递归查找目录下含有该字符串的所有文件
+grep -rn "data_chushou_pay_info"  /home/hadoop/nisj/automationDemand/
+ 
+--查找当前目录下后缀名过滤的文件
+grep -Rn "data_chushou_pay_info" *.py
+ 
+--当前目录及设定子目录下的符合条件的文件
+grep -Rn "data_chushou_pay_info" /home/hadoop/nisj/automationDemand/ *.py
+ 
+--结合find命令过滤目录及文件名后缀
+find /home/hadoop/nisj/automationDemand/ -type f -name '*.py'|xargs grep -n 'data_chushou_pay_info'
+```
+
 
 
 
