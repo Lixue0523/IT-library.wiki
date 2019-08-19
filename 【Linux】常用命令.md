@@ -13,6 +13,13 @@ tar -cvf log.tar log2012.log    仅打包，不压缩！
 tar -zcvf log.tar.gz log2012.log   打包后，以 gzip 压缩 
 tar -jcvf log.tar.bz2 log2012.log  打包后，以 bzip2 压缩 
 ```
+
+```
+范例三：将 /tmp/etc.tar.gz 文件解压缩在 /usr/local/src 底下
+[root@linux ~]# cd /usr/local/src
+[root@linux src]# tar -zxvf /tmp/etc.tar.gz
+```
+
 ## sed /awk/
 ### awk 
 -- trim the workspace <br />
