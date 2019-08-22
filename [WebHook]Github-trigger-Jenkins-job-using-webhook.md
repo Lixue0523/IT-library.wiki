@@ -6,6 +6,8 @@ github 提供两种hook的方式
 ## git hooks
 #### 客户端hooks:
 查看项目的.git/hooks文件，里面有很多的hooks脚本。默认是disable的状态，enable的情况下，可在git的操作流中，进行调用，以允许or阻止。根据策略需求，选择合适的脚本。
+[[src/pictures/webhook/githooks.png]]
+
 例如： pre-push
 ```
 pre-push 钩子会在 git push 运行期间， 更新了远程引用但尚未传送对象时被调用。 它接受远程分支的名字和位置作为参数，同时从标准输入中读取一系列待更新的引用。 你可以在推送开始之前，用它验证对引用的更新操作（一个非零的退出码将终止推送过程）。
@@ -17,7 +19,8 @@ pre-push 钩子会在 git push 运行期间， 更新了远程引用但尚未传
 脚本存放：需要提交脚本到Github Server服务器上。 <br />
 适用范围： 公司强策略的执行
 Code Freeze的时候不准提交代码等。适用不和project,不和业务逻辑绑定的策略。
-【picture】
+[[src/pictures/webhook/github-Pre-receive.png]]
+
 例如：post-receive
 ```
 处理来自客户端的推送操作时，最先被调用的脚本是 pre-receive。 它从标准输入获取一系列被推送的引用。如果它以非零值退出，所有的推送内容都不会被接受。 你可以用这个钩子阻止对引用进行非快进（non-fast-forward）的更新，或者对该推送所修改的所有引用和文件进行访问控制。
@@ -36,10 +39,44 @@ github这边，允许用户定义很多的hook, 监控repo上PR提交，push，c
 jenkins这边，如果订阅了github这边的hook，会收到payload。当满足触发job的条件，会执行jenkins job的工作。
 
 webhook的类型：
-github上可创建多种hook类型，有固定的格式要求。选择合适的hook， bindded with jenkins server. 不同的hook，对应的服务器端返回的payload信息不一样，满足不同的需求。
+github上可创建多种hook类型，有固定的格式要求。选择合适的hook， bonded with jenkins server. 不同的hook，对应的服务器端返回的payload信息不一样，满足不同的需求。
 ### github配置
-### jenkins 配置
-Build Triggers: 来控制job运行的时机
+
+[[src/pictures/webhook/github-Hooks.png]]
+edit/create a new hook
+
+[[src/pictures/webhook/webhook-partA.png]]
+For the secret, it is "token" someone can send githubApi. You can create by Settings->Developer settings->Personal access tokens
+select individual events
+
+[[src/pictures/webhook/webhook-partB.png]]
+All "Recent Deliveries"
+
+[[src/pictures/webhook/webhook-partC.png]]
+Payloads will return to the client
+
+[[src/pictures/webhook/webhook-partD.png]]
+You can get some payloads information as "Parameters" in Jenkins job
+
+[[src/pictures/webhook/jenkins-partA.png]]
+### Jenkins 配置
+Combine job with certain Project (repo link)
+
+[[src/pictures/webhook/jenkins-partB.png]]
+Configure Server API (github APi)
+** Build Triggers中来控制job 谁、什么时候、如何触发**
+[[src/pictures/webhook/jenkins-configurationA.png]]
+
+"Trigger phrase" 通过github 的PR的comments中输入关键字来触发job
+
+"List of organizations Their members will be whitelist" : 确定提PR的用户所在的组，当没有配时，PR无法触发该job，因为without owner's PR in the list.
+
+[[src/pictures/webhook/jenkins-configuration-BuildTrigger.png]]
+"Whitelist Target Branches" : regex to filter trigger condition when PR base is patch. (related with requirements"
+Configure Name for the job showed in CI.
+[[src/pictures/webhook/github-jenkins.png]]
+[[src/pictures/webhook/jenkins-configuration-TriggerSetup.png]]
+
 ### jenkins脚本
 handle Exception:
 ```
@@ -63,7 +100,7 @@ rest API
 失败： sh 'exit 1'   
 
 ### workflow 理解
-1- 在repo上提交了一个PR， pr base对象是“patch”
-2- 提PR的这个动作，触发了github这边的钩子，发送消息到了jenkins job
-3- jenkins job 根据Build Trigger，确定是否出发；如果满足条件，触发该job，根据payload 获取对应的信息到parameters中，
-4- job根据jenkins groovy脚本，进行更复杂的工作。
+`1- 在repo上提交了一个PR， pr base对象是“patch”` <br />
+`2- 提PR的这个动作，触发了github这边的钩子，发送消息到了jenkins job` <br />
+`3- jenkins job 根据Build Trigger，确定是否出发；如果满足条件，触发该job，根据payload 获取对应的信息到parameters中，` <br />
+`4- job根据jenkins groovy脚本，进行更复杂的工作。` <br />
