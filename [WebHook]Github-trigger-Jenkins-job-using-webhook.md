@@ -4,19 +4,18 @@
 # 方案选择
 github 提供两种hook的方式
 ## git hooks
-客户端hooks:
+#### 客户端hooks:
 查看项目的.git/hooks文件，里面有很多的hooks脚本。默认是disable的状态，enable的情况下，可在git的操作流中，进行调用，以允许or阻止。根据策略需求，选择合适的脚本。
 例如： pre-push
 ```
 pre-push 钩子会在 git push 运行期间， 更新了远程引用但尚未传送对象时被调用。 它接受远程分支的名字和位置作为参数，同时从标准输入中读取一系列待更新的引用。 你可以在推送开始之前，用它验证对引用的更新操作（一个非零的退出码将终止推送过程）。
 ```
-优点： 在客户端进行控制，用户提交代码的源头进行验证与提醒，更早更快速。
-缺点： 由于控制在本地.git/hooks 脚本中，client用户对脚本进行修改，或disable,可绕过校验。不适合要求强制的策略。
-服务端hooks:
+优点： 在客户端进行控制，用户提交代码的源头进行验证与提醒，更早更快速。 <br/>
+缺点： 由于控制在本地.git/hooks 脚本中，client用户对脚本进行修改，或disable,可绕过校验。不适合要求强制的策略。<br />
+#### 服务端hooks:
 除了客户端钩子，作为系统管理员，你还可以使用若干服务器端的钩子对项目强制执行各种类型的策略。 这些钩子脚本在推送到服务器之前和之后运行。 推送到服务器前运行的钩子可以在任何时候以非零值退出，拒绝推送并给客户端返回错误消息，还可以依你所想设置足够复杂的推送策略。
-脚本存放：需要提交脚本到Github Server服务器上。 
-适用范围： 
-公司强策略的执行，
+脚本存放：需要提交脚本到Github Server服务器上。 <br />
+适用范围： 公司强策略的执行
 Code Freeze的时候不准提交代码等。适用不和project,不和业务逻辑绑定的策略。
 【picture】
 例如：post-receive
@@ -26,6 +25,18 @@ Code Freeze的时候不准提交代码等。适用不和project,不和业务逻�
 FYI: `https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks`
 ## webhook
 ### 原理
+前提理解：
+传统的Rest Api，一般用get、post的方式提交数据给服务器，也用来获取服务器的数据。而这些Rest Api是客户端主动向服务器拿取数据的，只是‘单方面’的操作。
+
+后来自然而然出现了轮询、websocket等技术，让服务器‘主动’通知客户端做出改变。
+webhook就是web服务使用Http Post请求为其它服务提供实时信息的一种方式。
+一个 webhook 会在它调用时就传递数据到其它的应用，这表明你可以立即得到数据。这让使用了 webhook 的生产者和消费者都变的更有效率
+
+github这边，允许用户定义很多的hook, 监控repo上PR提交，push，comment等行为，有这种行为，就立即发送payload到客户端。
+jenkins这边，如果订阅了github这边的hook，会收到payload。当满足触发job的条件，会执行jenkins job的工作。
+
+webhook的类型：
+github上可创建多种hook类型，有固定的格式要求。选择合适的hook， bindded with jenkins server. 不同的hook，对应的服务器端返回的payload信息不一样，满足不同的需求。
 ### github配置
 ### jenkins 配置
 Build Triggers: 来控制job运行的时机
@@ -51,7 +62,8 @@ rest API
 成功： return; (I ever tried to use sh 'exit 0', but the process is not stopped.)
 失败： sh 'exit 1'   
 
-
-github相关知识：
-
 ### workflow 理解
+1- 在repo上提交了一个PR， pr base对象是“patch”
+2- 提PR的这个动作，触发了github这边的钩子，发送消息到了jenkins job
+3- jenkins job 根据Build Trigger，确定是否出发；如果满足条件，触发该job，根据payload 获取对应的信息到parameters中，
+4- job根据jenkins groovy脚本，进行更复杂的工作。
