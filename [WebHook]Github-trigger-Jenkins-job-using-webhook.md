@@ -1,5 +1,5 @@
 # 需求说明
-1-提交到 patch branch的PR要做校验 </br>
+1-提交到 patch branch的PR要做校验 <br />
 2-PR 中不能修改和版本信息有关的文件
 # 方案选择
 github 提供两种hook的方式
