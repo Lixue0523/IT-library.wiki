@@ -1,1 +1,1 @@
-All wiki organized in Home Page
+go to Home Page
