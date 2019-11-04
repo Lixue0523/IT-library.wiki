@@ -47,6 +47,9 @@ component = "${projectName}:${file}"
 ```
 whether to succeed or fail, the job will send a report to the author(def author =bPullAuthorEmail+prbTriggerAuthorEmail) with a detailed report sent out.
 ```
+PPT presentation:
+https://github.com/Lixue0523/IT-library/blob/master/src/document/FexEx-LiXue-QualityKeeper-at-PR-side.pptx'
+
 # 难点
 # 学习启发
 ## 尽量参考官方的文档
