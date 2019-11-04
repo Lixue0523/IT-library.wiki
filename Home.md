@@ -7,8 +7,8 @@ Rule: when you add one new Page, please add page link in the README.md and edit 
 * [Docker troublechotting](https://github.com/Lixue0523/IT-library/wiki/%5BDocker%5Dcommon-problem)
 * [Kubectl commands](https://github.com/Lixue0523/IT-library/wiki/%5BKubectl-commands%5D)
 ## Performance
-* [performance basic concept](https://github.com/Lixue0523/IT-library/wiki/%5BPerformance%5D-Class-1---basic-concept)
-* [performance basic tool](https://github.com/Lixue0523/IT-library/wiki/%5BPerformance%5D-Class-1---basic-concept)
+* [performance basic concept](https://github.com/Lixue0523/IT-library/wiki/%5BPerformance%5D-basic-concept)
+* [performance basic tool](https://github.com/Lixue0523/IT-library/wiki/%5BPerformance%5D-basic-concept)
 * [Task- enble TLS test](https://github.com/Lixue0523/IT-library/wiki/%5BPerformance%5D-practice---TLS-performance-test)
 * [kubernetes cluster performance monitoring -Heapster](https://github.com/Lixue0523/IT-library/wiki/%5BPerformance%5DHeapster)
 ## network
