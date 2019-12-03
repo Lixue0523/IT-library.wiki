@@ -52,9 +52,9 @@ logging.getLogger('').addHandler(console)
 ```
 
 ## log的基本使用规范：
+reference: https://www.cnblogs.com/yyds/p/6901864.html
 
 ```
-
 CRITICAL 50 当发生严重错误，导致应用程序不能继续运行时记录的信息
 
 ERROR 40 由于一个更严重的问题导致某些功能不能正常运行时记录的信息
