@@ -4,7 +4,8 @@ Rule: when you add one new Page, please add page link in the README.md and edit 
 ## Linux
 * [Linux commands](https://github.com/Lixue0523/IT-library/wiki/%E3%80%90Linux%E3%80%91%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
 ## Python
-
+* [python usage](https://github.com/Lixue0523/IT-library/wiki/Python-Learning)
+* [python components](https://github.com/Lixue0523/IT-library/wiki/Python-components)
 ## Database
 * [postgresql 安装](https://github.com/Lixue0523/IT-library/wiki/%5BDatabase%5D-postgresql-%E5%AE%89%E8%A3%85)
 ## Docker/kubernetes
