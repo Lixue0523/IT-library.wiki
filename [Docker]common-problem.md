@@ -1,4 +1,8 @@
 # usage
+## docker command
+delete images:
+`sh 'docker rmi $(docker images -q --no-trunc) -f || true'`
+
 # common questions
 ## docker pull error
 ```
