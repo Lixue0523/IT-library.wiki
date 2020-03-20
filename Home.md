@@ -27,3 +27,4 @@ Rule: when you add one new Page, please add page link in the README.md and edit 
 * [AWS- useful commands](https://github.com/Lixue0523/IT-library/wiki/%5BAWS%5D-useful-commands)
 * [AWS-Migrate to EKS](https://github.com/Lixue0523/IT-library/wiki/Migrate-to-EKS)
 * [Azure- resource management ](https://github.com/Lixue0523/IT-library/wiki/%5BAzure-Resource%5D-management)
+* [Azure- application gateway](https://github.com/Lixue0523/IT-library/wiki/%5BAzure%5D-Application-gateway)
